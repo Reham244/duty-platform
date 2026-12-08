@@ -1,9 +1,8 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
+import { dayNames, weekOrder } from "../days";
 import type { Duty, DutyTypeInfo } from "../types";
 import { DutyBlock } from "./DutyBlock";
-
-const days = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 
 interface Group {
   key: string;
@@ -18,15 +17,15 @@ interface DayAgendaProps {
   duties: Duty[];
   types: DutyTypeInfo[];
   showStage: boolean; // show the stage next to each time slot
-  todayDay?: number | undefined; // the day that opens first and is marked "today"
+  todayDay?: number | undefined; // the real day number (0 = Sunday ... 6 = Saturday) that opens first
   detail: (duty: Duty) => ReactNode; // what to show inside each duty card
 }
 
 // One day at a time, in time order. Duties that share a type and time sit together.
 export default function DayAgenda({ duties, types, showStage, todayDay, detail }: DayAgendaProps) {
   const [picked, setPicked] = useState<number | null>(null);
-  const firstWithDuties = days.findIndex((_, i) => duties.some((d) => d.day === i));
-  const selected = picked ?? todayDay ?? (firstWithDuties >= 0 ? firstWithDuties : 0);
+  const firstWithDuties = weekOrder.find((n) => duties.some((d) => d.day === n));
+  const selected = picked ?? todayDay ?? firstWithDuties ?? weekOrder[0] ?? 0;
 
   const typeOf = (code: string) => types.find((t) => t.code === code);
 
@@ -48,13 +47,13 @@ export default function DayAgenda({ duties, types, showStage, todayDay, detail }
   return (
     <div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 12 }}>
-        {days.map((name, i) => {
-          const count = duties.filter((d) => d.day === i).length;
-          const on = i === selected;
+        {weekOrder.map((n) => {
+          const count = duties.filter((d) => d.day === n).length;
+          const on = n === selected;
           return (
             <button
-              key={name}
-              onClick={() => setPicked(i)}
+              key={n}
+              onClick={() => setPicked(n)}
               style={{
                 padding: "7px 14px",
                 borderRadius: 999,
@@ -65,8 +64,8 @@ export default function DayAgenda({ duties, types, showStage, todayDay, detail }
                 cursor: "pointer",
               }}
             >
-              {name}
-              {i === todayDay && " (today)"}
+              {dayNames[n]}
+              {n === todayDay && " (today)"}
               <span style={{ marginLeft: 6, opacity: 0.7 }}>{count}</span>
             </button>
           );
@@ -75,7 +74,7 @@ export default function DayAgenda({ duties, types, showStage, todayDay, detail }
 
       {groups.length === 0 ? (
         <div style={{ background: "white", border: "1px solid #d9e0e7", borderRadius: 10, padding: 20, color: "#6b7a90", textAlign: "center" }}>
-          No duty on {days[selected]}.
+          No duty on {dayNames[selected]}.
         </div>
       ) : (
         <div style={{ background: "white", border: "1px solid #d9e0e7", borderRadius: 10, padding: "4px 16px" }}>
@@ -89,9 +88,7 @@ export default function DayAgenda({ duties, types, showStage, todayDay, detail }
               >
                 <div style={{ width: 130, flexShrink: 0 }}>
                   <div style={{ fontWeight: 700 }}>{g.start} to {g.end}</div>
-                  <span
-                    style={{ background: colour, color: "white", padding: "2px 8px", borderRadius: 6, fontSize: 12, fontWeight: 700 }}
-                  >
+                  <span style={{ background: colour, color: "white", padding: "2px 8px", borderRadius: 6, fontSize: 12, fontWeight: 700 }}>
                     {t?.name ?? g.type}
                   </span>
                   {showStage && <div style={{ color: "#6b7a90", fontSize: 12, marginTop: 4 }}>{g.stage}</div>}

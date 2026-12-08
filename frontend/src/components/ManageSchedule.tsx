@@ -7,8 +7,7 @@ import DayAgenda from "./DayAgenda";
 import DeleteButton from "./DeleteButton";
 import TeacherGrid from "./TeacherGrid";
 import ConfirmDialog from "./ConfirmDialog";
-
-const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+import { dayNames, weekOrder } from "../days";
 
 const field: CSSProperties = { display: "flex", flexDirection: "column", gap: 4, fontSize: 13, color: "#556274", fontWeight: 600 };
 
@@ -157,8 +156,8 @@ export default function ManageSchedule({ user }: { user: User }) {
           <label style={field}>
             Day
             <select value={day} onChange={(e) => setDay(Number(e.target.value))}>
-              {days.map((n, i) => (
-                <option key={n} value={i}>{n}</option>
+              {weekOrder.map((n) => (
+                <option key={n} value={n}>{dayNames[n]}</option>
               ))}
             </select>
           </label>
@@ -256,7 +255,7 @@ export default function ManageSchedule({ user }: { user: User }) {
             {pendingDelete && (
         <ConfirmDialog title="Delete this duty?" confirmLabel="Delete" onConfirm={confirmDelete} onCancel={() => setPendingDelete(null)}>
           <b>{nameOf(pendingDelete.userId)}</b>: {typeName(pendingDelete.type)} at {pendingDelete.place} ({pendingDelete.stage}),{" "}
-          {days[pendingDelete.day]} {pendingDelete.start} to {pendingDelete.end}.
+          {dayNames[pendingDelete.day]} {pendingDelete.start} to {pendingDelete.end}.
           <br />
           This cannot be undone.
         </ConfirmDialog>

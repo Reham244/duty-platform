@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
+import { dayNames, weekOrder } from "../days";
 import type { Duty, DutyTypeInfo, User } from "../types";
-import { DutyBlock } from "./DutyBlock";
 import DeleteButton from "./DeleteButton";
-
-const days = ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+import { DutyBlock } from "./DutyBlock";
 
 const cell: CSSProperties = { border: "1px solid #d9e0e7", padding: 6, verticalAlign: "top", textAlign: "left", fontSize: 13 };
 
@@ -52,8 +51,8 @@ export default function TeacherGrid({ duties, types, people, showStage, onRemove
           <thead>
             <tr>
               <th style={{ ...cell, width: 150 }}>Teacher</th>
-              {days.map((name) => (
-                <th key={name} style={cell}>{name}</th>
+              {weekOrder.map((n) => (
+                <th key={n} style={cell}>{dayNames[n]}</th>
               ))}
               <th style={{ ...cell, width: 150 }}>Weekly load</th>
             </tr>
@@ -68,10 +67,10 @@ export default function TeacherGrid({ duties, types, people, showStage, onRemove
                     <br />
                     <small style={{ color: "#6b7a90" }}>{p.subject}</small>
                   </td>
-                  {days.map((name, i) => (
-                    <td key={name} style={cell}>
+                  {weekOrder.map((n) => (
+                    <td key={n} style={cell}>
                       {duties
-                        .filter((d) => d.userId === p.id && d.day === i)
+                        .filter((d) => d.userId === p.id && d.day === n)
                         .sort(byTime)
                         .map((d) => {
                           const t = typeOf(d.type);
@@ -87,7 +86,8 @@ export default function TeacherGrid({ duties, types, people, showStage, onRemove
                               {onRemove && (
                                 <>
                                   {" "}
-                              <DeleteButton onClick={() => onRemove(d.id)} label="Delete this duty" />                                </>
+                                  <DeleteButton onClick={() => onRemove(d.id)} label="Delete this duty" />
+                                </>
                               )}
                             </DutyBlock>
                           );

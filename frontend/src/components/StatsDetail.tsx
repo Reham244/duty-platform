@@ -7,7 +7,7 @@ import type { DutyTypeInfo, StageName, StatRecord } from "../types";
 const card: CSSProperties = { background: "white", border: "1px solid #d9e0e7", borderRadius: 12, padding: 16 };
 const cell: CSSProperties = { border: "1px solid #d9e0e7", padding: 6, textAlign: "left", verticalAlign: "top", fontSize: 13 };
 
-const dayShort = ["Sun", "Mon", "Tue", "Wed", "Thu"];
+const dayShort = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayLong = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 const statusColour: Record<StatRecord["status"], string> = {

@@ -954,21 +954,3 @@ UNION ALL SELECT 'assignments', COUNT(*) FROM assignments
 UNION ALL SELECT 'attendance_records', COUNT(*) FROM attendance_records
 UNION ALL SELECT 'substitutions', COUNT(*) FROM substitutions;
 
--- =====================================================================
--- Try these (select the query and press the lightning bolt):
--- =====================================================================
--- 1. The stages of Teacher 43 (French), derived from the courses: 3 rows
---    SELECT s.name FROM v_employee_stages es JOIN stages s ON s.id = es.stage_id
---    WHERE es.employee_id = (SELECT id FROM employees WHERE full_name='Teacher 43');
--- 2. The permissions of the Head of Elementary
---    SELECT permission_code FROM v_employee_permissions
---    WHERE employee_id = (SELECT id FROM employees WHERE full_name='Head of Elementary');
--- 3. Who may the Head of Elementary assign duties to? (same stage, lower authority)
---    SET @assigner = (SELECT id FROM employees WHERE full_name='Head of Elementary');
---    SELECT DISTINCT e.full_name
---    FROM employees e
---    JOIN v_employee_stages es ON es.employee_id = e.id
---    JOIN v_employee_authority ea ON ea.employee_id = e.id
---    WHERE e.is_active = TRUE
---      AND es.stage_id IN (SELECT stage_id FROM v_employee_stages WHERE employee_id = @assigner)
---      AND ea.authority_level < (SELECT authority_level FROM v_employee_authority WHERE employee_id = @assigner);

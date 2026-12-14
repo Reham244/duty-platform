@@ -6,7 +6,7 @@ import { setUserRole } from "../staffApi";
 import type { NormalDuties, Role, StageName, User } from "../types";
 
 const cell: CSSProperties = { border: "1px solid #d9e0e7", padding: 8, textAlign: "left", background: "white" };
-const roleOrder: Role[] = ["teacher", "supervisor", "head_of_stage", "matron", "hr", "admin"];
+const roleOrder: Role[] = ["employee", "teacher", "supervisor", "head_of_stage", "hr", "admin"];
 
 export default function StaffRoles() {
   const [people, setPeople] = useState<User[]>([]);

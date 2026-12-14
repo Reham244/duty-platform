@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getUnreadCount, getUsers, setCurrentUser, setNotifiers } from "./api";
-import { menuByRole } from "./roles";
+import { menuFor } from "./roles";
 import type { ScreenId } from "./roles";
 import type { User } from "./types";
 import Layout from "./components/Layout";
@@ -83,7 +83,7 @@ function App() {
   }
 
   const current = users.find((u) => u.id === currentId);
-  const menu: ScreenId[] = current ? menuByRole[current.role] : [];
+  const menu: ScreenId[] = current ? menuFor(current) : [];
   // If the chosen screen is not allowed for this role, fall back to its first screen.
   const active: ScreenId | undefined = menu.includes(screen) ? screen : menu[0];
 

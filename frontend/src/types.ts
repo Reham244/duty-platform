@@ -1,10 +1,4 @@
-export type Role =
-  | "teacher"
-  | "supervisor"
-  | "head_of_stage"
-  | "admin"
-  | "matron"
-  | "hr";
+export type Role = "employee" | "teacher" | "supervisor" | "head_of_stage" | "hr" | "admin" | "matron";
 export type StageName = "Foundation" | "Elementary" | "Middle & High";
 
 export interface User {
@@ -13,6 +7,9 @@ export interface User {
   role: Role;
   homeStage?: StageName;
   subject?: string;
+  permissions: string[];
+  stages: StageName[];
+  authorityLevel: number;
 }
 
 // A duty type is data, not fixed in the code, so new types can be added later.
